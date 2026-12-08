@@ -1,0 +1,85 @@
+ISLAM FOR KIDS
+API Research & Content Source Matrix
+Broad Sunni curriculum | Arabic, Urdu & English | Pakistan-first launch
+Product planning, content licensing and technical discovery
+
+ 1. Executive Summary
+Recommended approach: build a hybrid content model. Use established APIs for Quran text, translations, Tafsir discovery and selected Hadith references; obtain written permission for the exact content distributed in the paid app; and maintain an internally managed, scholar-reviewed educational layer.
+A free API is not automatically a free commercial content licence. API access, translation rights, audio rights, offline-download rights, attribution and redistribution must be checked separately. Provider terms, pricing and coverage can change; items marked pending require direct confirmation.
+Recommended starting position
+•	Primary Quran API candidate: Quran Foundation API, subject to checking exact resource terms and production access.
+•	Translation comparison candidate: QuranEnc, with resource-by-resource review of licence and attribution conditions.
+•	Arabic text fallback: Tanzil, following its text-use and attribution requirements.
+•	Hadith candidates: Sunnah.com and HadeethEnc; request written commercial permission before integrating content into a paid subscription.
+•	Keep stories, quizzes, badges, progress, games and reviewed lessons in your own database.
+2. Product Scope & Editorial Principles
+Target: children and parents/guardians; Pakistan is the initial market with potential international expansion. Primary languages: Arabic, Urdu and English. The curriculum is broadly Sunni and should avoid presenting contested interpretations as universally agreed.
+•	Preserve Quranic Arabic text exactly as supplied by the approved source.
+•	Select translations and Tafsir individually; do not assume every resource on a platform fits the intended curriculum.
+•	Record source, author/translator, edition/version, language, URL, licence, attribution, review status and last-checked date for every religious content item.
+•	Use qualified Sunni review for child-friendly explanations, prayer instructions, disputed practices and Tafsir. Do not rely on unreviewed AI output as religious authority.
+•	Treat API terms, source-data rights, translation rights, audio rights and app-store/family policy compliance as separate checks.
+3. Quran, Translation & Tafsir Sources
+Source	Coverage	Access / role	Licence / commercial notes	Before production	Official link
+Quran Foundation API	Arabic Quran; translations; Tafsir resources; recitation audio; metadata.	Strong primary API candidate.	Published terms accommodate eligible paid end-user apps under stated conditions; exact resource and redistribution rules still apply.	Confirm production access, resource licences, attribution, rate limits, caching and audio/offline rights.	https://api-docs.quran.com/
+QuranEnc	Verse-by-verse translations, footnotes and some translation audio; multilingual coverage varies.	Public API documentation; useful for comparing Urdu and English.	Reuse conditions include attribution and restrictions on modifying translations; check each resource and current terms.	Confirm exact works, attribution, update obligations, commercial distribution and audio rights.	https://quranenc.com/en/home/api/
+Tanzil	Verified Arabic Quran text.	Can be downloaded and hosted, reducing runtime API dependence.	Text licence requires attribution and prohibits changing the Quran text; follow current licence.	Confirm required credit/link and whether packaging/caching meets licence.	https://tanzil.net/docs/Text_License
+Al Quran Cloud	Quran text, translations and audio endpoints.	Simple API for prototyping and fallback evaluation.	Free API access does not settle rights for every translation or recitation; third-party terms may apply.	Verify commercial use, resource licences, reliability, rate limits and audio redistribution.	https://alquran.cloud/terms-and-conditions
+
+4. Hadith Sources
+Source	Coverage	Access / role	Licence / commercial notes	Before production	Official link
+Sunnah.com	Major Sunni collections including Sahih al-Bukhari and Sahih Muslim; language coverage varies by item.	API access requested through developer process.	Do not assume API availability grants commercial redistribution rights for translations or data.	Obtain written permission for paid-app use, exact collections/translations, attribution, caching and audio if relevant.	https://sunnah.com/developers
+HadeethEnc	Multilingual Hadith encyclopedia; Arabic, Urdu and English available for selected items, with explanations/categories.	Public API documentation available.	A blanket commercial redistribution licence was not verified in reviewed material.	Request written confirmation of commercial use, content reuse, attribution, translation/explanation rights, updates and rate limits.	https://hadeethenc.com/ | https://github.com/islamhouse-dev/hadith-api
+Community Hadith REST API	Community-developed API with several collections; language and completeness vary.	Useful for prototypes only.	Software licence does not necessarily cover underlying Hadith data or translations.	Check maintenance, provenance, dataset licence and commercial rights; not preferred as primary production source.	https://github.com/Suleeyman/hadith-rest-api
+
+5. Content Source Matrix — Working Register
+'Pending' means the exact resource, terms or licence requires direct verification; it does not mean permission has been granted.
+Content type	Candidate source	Languages	Integration	Rights / status	Checks required	Owner
+Quran Arabic text	Quran Foundation; Tanzil fallback	Arabic	API or approved local copy	Pending resource/terms verification	Text integrity; attribution; version control	Product + technical lead
+Urdu Quran translation	Shortlist from Quran Foundation / QuranEnc	Urdu + Arabic alignment	API/cache only if permitted	Pending exact work approval	Accuracy; licence; attribution; scholar review	Religious editor
+English Quran translation	Shortlist from Quran Foundation / QuranEnc	English + Arabic alignment	API/cache only if permitted	Pending exact work approval	Rights; readability; attribution; review	Religious editor
+Tafsir / verse explanation	Quran Foundation resources; selected works	Availability varies	API or licensed curated content	Pending resource-by-resource review	Author/context; copyright; broad Sunni suitability	Scholarly reviewer
+Quran recitation audio	Quran Foundation or specifically licensed provider	Arabic	Streaming first; offline only if permitted	Pending reciter/recording rights	Recording licence; attribution; caching; bandwidth	Product + legal
+Hadith Arabic text & references	Sunnah.com; HadeethEnc	Arabic	API or licensed data feed	Pending written commercial permission	Collection/reference; grading where supplied	Hadith reviewer
+Urdu Hadith translation	HadeethEnc / Sunnah.com resource-by-resource	Urdu + Arabic	API or licensed curated content	Pending translation-specific rights	Translator; wording; attribution; review	Religious editor
+English Hadith translation	Sunnah.com / HadeethEnc resource-by-resource	English + Arabic	API or licensed curated content	Pending translation-specific rights	Translator; wording; attribution; review	Religious editor
+Duas & daily practice	Own curated content plus licensed references	Arabic + Urdu + English	Own database	Create/verify before launch	Source; pronunciation; translations; review	Content team
+Prophet & Islamic history stories	Original reviewed content; licensed sources if quoted/adapted	Urdu + English; Arabic terms as needed	Own database/CMS	Create/clear rights before launch	Citations; respectful presentation; age suitability	Content team + reviewer
+Salah / Wudu lessons	Own reviewed curriculum	Arabic + Urdu + English	Own database/CMS	Create/verify before launch	Broad Sunni framing; differences treated sensitively	Religious editor
+Quizzes, games, badges & progress	First-party product content	Localized UI	Own database/application	No external religious API required	Correctness; child privacy; accessibility	Product team
+
+6. Recommended Technical & Cost Approach
+•	Cache content on your backend only where provider terms permit; refresh periodically instead of calling an external API on every screen view.
+•	Use APIs for source material and reference lookup. Store first-party quizzes, badges, learning progress, stories and approved lesson structures in your own database.
+•	Start with streaming audio. Add offline audio only after confirming rights and estimating storage/bandwidth.
+•	Avoid dynamic AI-generated religious explanations in the first release. Pre-write, review and version content to control cost and doctrinal risk.
+•	Monitor API availability, rate limits, source updates and content-version changes. Maintain a fallback for core Quran reading where the licence and technical design permit.
+•	Confirm current commercial terms directly with each provider; free API access or open-source code does not prove all underlying content is free for commercial reuse.
+7. Provider Due-Diligence Checklist
+☐ Can the API and content be used in a paid subscription app?
+☐ Which exact Arabic text, translations, Tafsir works, Hadith collections and audio recordings are covered?
+☐ Are commercial use, caching, local storage, offline access and CDN delivery permitted?
+☐ What attribution, copyright notice, link-back or source/version display is required?
+☐ Can content be shown in a child-friendly interface, excerpted, summarized or translated? Which transformations are prohibited?
+☐ Are there rate limits, API keys, uptime commitments, quotas or usage fees?
+☐ How are corrections and updated translations delivered, and how often should local copies be refreshed?
+☐ Does permission cover Pakistan and international availability?
+☐ Can the provider confirm all of the above in writing, including third-party rights?
+8. Suggested Implementation Sequence
+1.	Lock curriculum scope: Agree broad Sunni editorial principles and appoint a qualified reviewer.
+2.	Shortlist exact content: Choose actual Urdu and English translations, Tafsir works, Hadith collections and reciters.
+3.	Obtain written permissions: Confirm commercial use, attribution, caching, audio and international distribution rights.
+4.	Build a proof of concept: Implement Quran browsing, verse view, language switching and one approved audio option; test API limits and caching.
+5.	Build the first-party learning layer: Add reviewed duas, stories, Salah/Wudu lessons, quizzes, badges and parent progress features.
+6.	Complete launch review: Audit licences, religious review records, source citations, child privacy and app-store family policies.
+9. Official Links & Research Notes
+•	Quran Foundation API docs: https://api-docs.quran.com/
+•	Quran Foundation platform: https://quran.com/
+•	QuranEnc API: https://quranenc.com/en/home/api/
+•	Tanzil text licence: https://tanzil.net/docs/Text_License
+•	Al Quran Cloud terms: https://alquran.cloud/terms-and-conditions
+•	Sunnah.com developer information: https://sunnah.com/developers
+•	HadeethEnc: https://hadeethenc.com/
+•	HadeethEnc API project: https://github.com/islamhouse-dev/hadith-api
+•	Community Hadith REST API: https://github.com/Suleeyman/hadith-rest-api
+Research status: planning-level comparison based on public provider documentation and the sources reviewed for this report. API terms, pricing, availability and rights can change. Confirm any item marked pending directly with the provider before production use.
